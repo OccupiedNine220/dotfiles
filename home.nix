@@ -50,7 +50,7 @@ in
   home.stateVersion = "25.11";
 
   sops.defaultSopsFile = ./secrets/jellyfin.yaml;
-  sops.age.keyFile = "/home/occupiednine220/.config/sops/age/keys.txt";
+  sops.age.keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
 
   programs.fzf.enable = true;
   programs.zoxide.enable = true;
@@ -108,7 +108,7 @@ in
     };
     signing = {
       format = "ssh";
-      key = "/home/occupiednine220/.ssh/id_ed25519.pub";
+      key = "${config.home.homeDirectory}/.ssh/id_ed25519.pub";
       signByDefault = true;
     };
   };
@@ -131,13 +131,8 @@ in
 
   xdg.portal = {
     enable = true;
-    extraPortals = [ pkgs.xdg-desktop-portal-gtk pkgs.xdg-desktop-portal-wlr ];
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
 
-    config = {
-      common = {
-        default = [ "gtk" ];
-      };
-    };
    };
    
   qt = {
@@ -161,11 +156,9 @@ in
     neovim
     htop
     btop
-    kitty
     xdg-utils
     grim
     slurp
-    throne
     prismlauncher
     element-desktop
     pamixer
@@ -199,26 +192,23 @@ in
     wf-recorder
     gimp
     gradle
-    obs-studio
     google-chrome
     inkscape
     aegisub
     hyfetch
     ncdu
+    gnome-calculator
     wine
     blockbench
     chatterino7
     thunderbird
     nemo-with-extensions
     nemo-preview
-    nemo-emblems
-    nemo-fileroller
     qbittorrent
     socat
     black
     prettier
     rust-analyzer
-    gamemode
     spotube
     krita
     unrar
@@ -228,15 +218,13 @@ in
     sl
     affine
     ollama-cuda
-    libsForQt5.qtstyleplugin-kvantum
-    qt6Packages.qtstyleplugin-kvantum
     google-fonts
     mangohud
     feishin
     tmux
     nextcloud-client
   ] ++ [
-    inputs.herdr.packages.${pkgs.system}.default
-    inputs.millennium.packages."${pkgs.system}".millennium-steam
+    inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.millennium.packages."${pkgs.stdenv.hostPlatform.system}".millennium-steam
   ]);
 }
