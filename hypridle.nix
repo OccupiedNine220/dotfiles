@@ -13,11 +13,6 @@
 
       listener = [
         {
-          timeout = 300;
-          on-timeout = "brightnessctl -s set 10";
-          on-resume = "brightnessctl -r";
-        }
-        {
           timeout = 600;
           on-timeout = "loginctl lock-session";
         }

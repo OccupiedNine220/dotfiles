@@ -6,12 +6,12 @@
   sops.secrets.weather_api_key = { };
 
   sops.templates."weather.sh" = {
-    mode = "0755";
+    mode = "0500";
     content = ''
-      #!/bin/bash
+      #!${pkgs.bash}/bin/bash
       CITY="Kaliningrad"
       API_KEY=${config.sops.placeholder.weather_api_key}
-      WEATHER_DATA=$(curl -s "http://api.openweathermap.org/data/2.5/weather?q=$CITY&appid=$API_KEY&units=metric&lang=ru")
+      WEATHER_DATA=$(curl -s "https://api.openweathermap.org/data/2.5/weather?q=$CITY&appid=$API_KEY&units=metric&lang=ru")
       TEMP=$(echo "$WEATHER_DATA" | jq -r ".main.temp" | cut -d. -f1)
       ICON_CODE=$(echo "$WEATHER_DATA" | jq -r ".weather[0].icon")
       case $ICON_CODE in
@@ -58,7 +58,7 @@
 
           monitor = "";
 
-          path = "/home/occupiednine220/power-lines-moon-anime-quite-night-4k-pb-1440x900.jpg";
+          path = "${config.home.homeDirectory}/power-lines-moon-anime-quite-night-4k-pb-1440x900.jpg";
 
         }
 
