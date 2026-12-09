@@ -7,7 +7,7 @@ let
     src = pkgs.fetchFromGitHub {
       owner = "EmperorPenguin18";
       repo = "mpv-jellyfin";
-      rev = "main";
+      rev = "ff3e8f2cd301b0c789ad36d03bc3cc03bba61615";
       sha256 = "sha256-bC9suv/wuxFk3rhIKMsv6Bwcag9wkWkphh8g32wDlno=";
     };
 
@@ -21,7 +21,7 @@ let
     };
   };
 
-  anime4kShaders = "${pkgs.anime4k}/share/anime4k";
+  anime4kShaders = "${pkgs.anime4k}";
   homeDir = config.home.homeDirectory;
 in
 {
@@ -68,7 +68,7 @@ in
     ];
 
     config = {
-      profile = "gpu-hq";
+      profile = "high-quality";
       vo = "gpu-next";
       hwdec = "nvdec";
       hwdec-codecs = "all";
