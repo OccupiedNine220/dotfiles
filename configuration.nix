@@ -2,14 +2,19 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running 'nixos-help').
 
-{ config, pkgs, unstable, inputs, ... }:
+{
+  config,
+  pkgs,
+  unstable,
+  inputs,
+  ...
+}:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      ./docker.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+  ];
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -28,11 +33,10 @@
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   nix.settings = {
-      experimental-features = [ "nix-command" "flakes" ];
-      substituters = [ "https://cache.nixos-cuda.org" ];
-      trusted-public-keys = [
-          "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
-        ];
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
   };
 
   networking.hostName = "nixos";
@@ -41,12 +45,7 @@
   networking.networkmanager.enable = true;
 
   # Nvidia (водитель и настройки — в ./nvidia/flake.nix, подключается из flake.nix)
-
-  programs.hyprland = {
-    enable = true;
-    withUWSM = true;
-    xwayland.enable = true;
-  };
+  # Hyprland (NixOS-часть — в ./hyprland/flake.nix, подключается из flake.nix)
 
   services.greetd = {
     enable = true;
@@ -61,12 +60,6 @@
   programs.steam = {
     enable = true;
     remotePlay.openFirewall = true;
-  };
-
-  environment.sessionVariables = {
-    NIXOS_OZONE_WL = "1";
-    LIBVA_DRIVER_NAME = "nvidia";
-    __GLX_VENDOR_LIBRARY_NAME = "nvidia";
   };
 
   # Set your time zone.
@@ -99,15 +92,19 @@
   users.users.occupiednine220 = {
     isNormalUser = true;
     description = "Kirill";
-    extraGroups = [ "networkmanager" "wheel" "docker" "libvirtd" "input" ];
-    packages = with pkgs; [];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "docker"
+      "libvirtd"
+      "input"
+    ];
     shell = pkgs.zsh;
   };
 
   # Allow unfree packages
   nixpkgs.config = {
     allowUnfree = true;
-    cudaSupport = true;
   };
 
   services.system-config-printer.enable = true;
@@ -123,35 +120,15 @@
     enable = true;
     tunMode.enable = true;
   };
-  # System packages
-  environment.systemPackages = with pkgs; [
-    vim
-    wget
-    fastfetch
-    glib
-    eza
-    bat
-    ripgrep
-    fd
-    mesa-demos
-    vulkan-tools
-    lm_sensors
-    bc
-    gcc
-    gnumake
-    python3
-    nix-output-monitor
-    uv
-    pkg-config
-    (zed-editor.fhsWithPackages (pkgs: [ pkgs.zlib ]))
-  ];
-
 
   virtualisation.docker = {
     enable = true;
     daemon.settings = {
-      dns = [ "1.1.1.1" "9.9.9.9" ];
-     };
+      dns = [
+        "1.1.1.1"
+        "9.9.9.9"
+      ];
+    };
   };
 
   programs.nix-ld.enable = true;
@@ -160,11 +137,10 @@
 
   services.dbus.enable = true;
   services.netbird.enable = true;
-  services.tailscale.enable = true;
-  fileSystems."/mnt/disk1" =
-    { device = "/dev/disk/by-uuid/d8619da3-b34b-4391-a7b1-479a0ade0fda";
-      fsType = "ext4";
-    };
+  fileSystems."/mnt/disk1" = {
+    device = "/dev/disk/by-uuid/d8619da3-b34b-4391-a7b1-479a0ade0fda";
+    fsType = "ext4";
+  };
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
@@ -175,9 +151,19 @@
 
   networking.firewall.allowedTCPPorts = [ 11434 ];
 
-  programs.kdeconnect.enable = true;
-
-
+  hardware.uinput.enable = true;
+  networking.firewall.allowedTCPPortRanges = [
+    {
+      from = 1714;
+      to = 1764;
+    }
+  ];
+  networking.firewall.allowedUDPPortRanges = [
+    {
+      from = 1714;
+      to = 1764;
+    }
+  ];
 
   nix.gc = {
     automatic = true;

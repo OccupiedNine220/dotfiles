@@ -21,7 +21,7 @@ let
     };
   };
 
-  anime4kShaders = "${pkgs.anime4k}/share/anime4k";
+  anime4kShaders = "${pkgs.anime4k}";
   homeDir = config.home.homeDirectory;
 in
 {
@@ -70,7 +70,7 @@ in
     config = {
       profile = "gpu-hq";
       vo = "gpu-next";
-      hwdec = "nvdec";
+      hwdec = "auto-safe";
       hwdec-codecs = "all";
       gpu-api = "vulkan";
       gpu-context = "waylandvk";

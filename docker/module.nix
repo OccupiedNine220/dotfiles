@@ -18,7 +18,6 @@
           "/mnt/disk1/jellyfin/anime:/data/anime"
         ];
         extraOptions = [
-          "--device=nvidia.com/gpu=all"
           "--ipc=host"
         ];
         environment = {

@@ -1,0 +1,113 @@
+{
+  pkgs,
+  inputs,
+  unstable,
+  ...
+}:
+
+{
+  home.packages = [
+    unstable.amnezia-vpn
+  ]
+  ++ (with pkgs; [
+    wget
+    fastfetch
+    glib
+    eza
+    bat
+    ripgrep
+    fd
+    mesa-demos
+    vulkan-tools
+    lm_sensors
+    bc
+    gcc
+    gnumake
+    python3
+    nix-output-monitor
+    uv
+    pkg-config
+
+    protontricks
+    librewolf
+    sable
+    fluxer-bin
+    htop
+    btop
+    kitty
+    xdg-utils
+    grim
+    slurp
+    throne
+    prismlauncher
+    element-desktop
+    pamixer
+    playerctl
+    cliphist
+    wl-clipboard
+    brightnessctl
+    jq
+    curl
+    gh
+    nerd-fonts.jetbrains-mono
+    nerd-fonts.fira-code
+    (monocraft.overrideAttrs (old: {
+      postInstall = (old.postInstall or "") + ''
+        find $out/share/fonts -type f ! -name '*nerd-fonts-patched*' -delete
+      '';
+    }))
+    noto-fonts
+    helvetica-neue-lt-std
+    kdePackages.ark
+    noto-fonts-cjk-sans
+    noto-fonts-cjk-serif
+    ffmpeg-full
+    yt-dlp
+    pear-desktop
+    material-icons
+    microsoft-edge
+    flameshot
+    wf-recorder
+    gimp
+    gradle
+    google-chrome
+    inkscape
+    aegisub
+    hyfetch
+    ncdu
+    wine
+    blockbench
+    chatterino7
+    thunderbird
+    nemo-with-extensions
+    nemo-preview
+    nemo-emblems
+    nemo-fileroller
+    qbittorrent
+    socat
+    black
+    prettier
+    rust-analyzer
+    gamemode
+    spotube
+    krita
+    unrar
+    fluffychat
+    easyeffects
+    jdk25
+    sl
+    obs-studio
+    affine
+    libsForQt5.qtstyleplugin-kvantum
+    qt6Packages.qtstyleplugin-kvantum
+    google-fonts
+    mangohud
+    feishin
+    tmux
+    nextcloud-client
+  ])
+  ++ [
+    inputs.millennium.packages."${pkgs.system}".millennium-steam
+    inputs.helium-nix.packages."${pkgs.system}".helium
+  ];
+}

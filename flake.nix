@@ -13,7 +13,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sops-nix.url = "github:Mic92/sops-nix";
-    nixcord.url = "github:FlameFlag/nixcord";
     helium-nix = {
       url = "github:AlvaroParker/helium-nix";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -27,9 +26,34 @@
       url = "path:./nvidia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    hyprland = {
+      url = "path:./hyprland";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    docker = {
+      url = "path:./docker";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    mpv = {
+      url = "path:./mpv";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nixcord = {
+      url = "path:./nixcord";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nvim = {
+      url = "path:./nvim";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    home = {
+      url = "path:./home";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, nixpkgs-master, home-manager, spicetify-nix, sops-nix, nvidia, ... } @ inputs: {
+  outputs = { self, nixpkgs, nixpkgs-unstable, nixpkgs-master, home-manager, spicetify-nix, sops-nix, nvidia, hyprland, docker, home, ... } @ inputs: {
     nixosConfigurations.nixos =
       nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
@@ -41,6 +65,8 @@
         modules = [
           ./configuration.nix
           nvidia.nixosModules.default
+          hyprland.nixosModules.default
+          docker.nixosModules.default
           home-manager.nixosModules.default
           {
             home-manager.useGlobalPkgs = true;
@@ -56,7 +82,7 @@
                 config.allowUnfree = true;
               };
             };
-            home-manager.users.occupiednine220 = import ./home.nix;
+            home-manager.users.occupiednine220 = home.homeModules.default;
             home-manager.sharedModules = [
               sops-nix.homeManagerModules.sops
             ];
