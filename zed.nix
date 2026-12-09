@@ -3,9 +3,11 @@
 {
   programs.zed-editor = {
     enable = true;
+    package = pkgs.zed-editor.fhsWithPackages (ps: [ ps.zlib ]);
 
     extensions = [
       "tokyo-night"
+      "material-icon-theme"
       "rust"
       "toml"
       "nix"

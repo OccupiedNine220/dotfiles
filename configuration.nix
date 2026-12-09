@@ -35,7 +35,6 @@
   hardware.graphics.enable = true;
   services.xserver.videoDrivers = [ "nvidia" ];
   boot.kernelParams = [
-    "nvidia.NVreg_PreserveVideoMemoryAllocations=1"
     "nvidia.NVreg_TemporaryFilePath=/var/tmp"
   ];
   hardware.nvidia = {
@@ -67,6 +66,8 @@
     enable = true;
     remotePlay.openFirewall = true;
   };
+
+  programs.gamemode.enable = true;
 
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
@@ -104,7 +105,7 @@
   users.users.occupiednine220 = {
     isNormalUser = true;
     description = "Kirill";
-    extraGroups = [ "networkmanager" "wheel" "docker" "libvirtd" "input" ];
+    extraGroups = [ "networkmanager" "wheel" "docker" "input" ];
     packages = with pkgs; [];
     shell = pkgs.zsh;
   };
@@ -128,7 +129,6 @@
   environment.systemPackages = with pkgs; [
     vim
     wget
-    fastfetch
     glib
     eza
     bat
@@ -144,7 +144,6 @@
     nix-output-monitor
     uv
     pkg-config
-    (zed-editor.fhsWithPackages (pkgs: [ pkgs.zlib ]))
   ];
 
 
@@ -166,7 +165,6 @@
 
   services.gvfs.enable = true;
 
-  services.dbus.enable = true;
   services.netbird.enable = true;
   services.tailscale.enable = true;
   fileSystems."/mnt/disk1" =
@@ -179,9 +177,14 @@
   # on your system were taken.
   system.stateVersion = "26.05";
 
-  services.sshd.enable = true;
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+    };
+  };
 
-  networking.firewall.allowedTCPPorts = [ 11434 ];
 
   programs.kdeconnect.enable = true;
 

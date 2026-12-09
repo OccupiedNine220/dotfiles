@@ -10,7 +10,6 @@
       hl.env("XDG_SESSION_TYPE", "wayland")
       hl.env("GBM_BACKEND", "nvidia-drm")
       hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
-      hl.env("WLR_NO_HARDWARE_CURSORS", "1")
       hl.env("NVD_BACKEND", "direct")
       hl.env("XCURSOR_THEME", "macOS")
       hl.env("XCURSOR_SIZE", "24")
@@ -138,15 +137,11 @@
 
       hl.on("hyprland.start", function()
         hl.dispatch(hl.dsp.exec_cmd("caelestia shell -d"))
-        hl.dispatch(hl.dsp.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1"))
-        hl.dispatch(hl.dsp.exec_cmd("nm-applet --indicator"))
-        hl.dispatch(hl.dsp.exec_cmd("/usr/lib/kdeconnectd"))
+        hl.dispatch(hl.dsp.exec_cmd("${pkgs.kdePackages.polkit-kde-agent-1}/libexec/polkit-kde-authentication-agent-1"))
+        hl.dispatch(hl.dsp.exec_cmd("kdeconnectd"))
         hl.dispatch(hl.dsp.exec_cmd("kdeconnect-indicator"))
-        hl.dispatch(hl.dsp.exec_cmd("hypridle"))
         hl.dispatch(hl.dsp.exec_cmd("wl-paste --type text --watch cliphist store"))
         hl.dispatch(hl.dsp.exec_cmd("wl-paste --type image --watch cliphist store"))
-        hl.dispatch(hl.dsp.exec_cmd("dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=Hyprland"))
-        hl.dispatch(hl.dsp.exec_cmd("systemctl --user import-environment DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"))
       end)
 
       local mainMod = "SUPER"
