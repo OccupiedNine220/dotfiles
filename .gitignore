@@ -3,11 +3,12 @@
 *.orig
 *~
 
-# Never commit secrets of any form (even sops-encrypted)
-.sops.yaml
+# Secrets: only sops-encrypted *.yaml files in secrets/ are tracked.
+# Keys and anything else in secrets/ stay local. .sops.yaml only lists public recipients.
 **/*keys.txt
 **/age/keys.txt
-secrets/
+secrets/*
+!secrets/*.yaml
 
 # Ignore build outputs from performing a nix-build or `nix build` command
 result
