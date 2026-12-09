@@ -15,8 +15,11 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  boot.initrd.luks.devices."luks-9ada3389-5677-442e-9813-2fd80c9a9285" = {
-    device = "/dev/disk/by-uuid/9ada3389-5677-442e-9813-2fd80c9a9285";
+  # Swap on /dev/sda3 (LUKS, opened with a key file from initrd).
+  # The container UUID is f598a379-... ; the previously configured
+  # 9ada3389-... no longer exists, which is why swap never activated.
+  boot.initrd.luks.devices."swap" = {
+    device = "/dev/disk/by-uuid/f598a379-86e6-4493-80e0-b618a5cab18b";
     keyFile = "/etc/nixos/secrets/swap.key";
   };
   boot.initrd.secrets."/etc/nixos/secrets/swap.key" = /etc/nixos/secrets/swap.key;
@@ -24,7 +27,13 @@
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings = {
+      experimental-features = [ "nix-command" "flakes" ];
+      substituters = [ "https://cache.nixos-cuda.org" ];
+      trusted-public-keys = [
+          "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+        ];
+  };
 
   networking.hostName = "nixos";
 
@@ -43,7 +52,9 @@
     modesetting.enable = true;
     nvidiaSettings = true;
     powerManagement.enable = true;
-    package = config.boot.kernelPackages.nvidiaPackages.production;
+    # 595.71.05 from nixpkgs does not build against Linux 7.3, see
+    # ./nvidia-595.112.07.nix.
+    package = config.boot.kernelPackages.callPackage ./nvidia-595.112.07.nix { };
   };
   hardware.nvidia-container-toolkit.enable = true;
 
@@ -110,7 +121,11 @@
   };
 
   # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
+  nixpkgs.config = {
+    allowUnfree = true;
+    cudaSupport = true;
+  };
+
   services.system-config-printer.enable = true;
   services.printing = {
     enable = true;
@@ -148,13 +163,6 @@
   ];
 
 
-  programs.obs-studio = {
-    enable = true;
-    package = pkgs.obs-studio.override {
-      cudaSupport = true;
-    };
-  };
-
   virtualisation.docker = {
     enable = true;
     daemon.settings = {
@@ -177,13 +185,15 @@
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
   # on your system were taken.
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 
   services.sshd.enable = true;
 
   networking.firewall.allowedTCPPorts = [ 11434 ];
 
   programs.kdeconnect.enable = true;
+
+
 
   nix.gc = {
     automatic = true;

@@ -47,7 +47,7 @@ in
     ];
   };
 
-  home.stateVersion = "25.11";
+  home.stateVersion = "26.11";
 
   sops.defaultSopsFile = ./secrets/jellyfin.yaml;
   sops.age.keyFile = "/home/occupiednine220/.config/sops/age/keys.txt";
@@ -66,7 +66,7 @@ in
         "sudo"
         "history-substring-search"
 	"aliases"
-        "github"
+        "gh"
 	"kitty"
       ];
       theme = "agnoster";
@@ -139,7 +139,7 @@ in
       };
     };
    };
-   
+
   qt = {
     enable = true;
     platformTheme.name = "qt6ct";
@@ -153,11 +153,11 @@ in
 
   home.packages = [
     unstable.amnezia-vpn
-    unstable.sable
-    master.fluxer-canary-bin
   ] ++ (with pkgs; [
     protontricks
     librewolf
+    sable
+    fluxer-bin
     neovim
     htop
     btop
@@ -199,7 +199,6 @@ in
     wf-recorder
     gimp
     gradle
-    obs-studio
     google-chrome
     inkscape
     aegisub
@@ -226,8 +225,8 @@ in
     easyeffects
     jdk25
     sl
+    obs-studio
     affine
-    ollama-cuda
     libsForQt5.qtstyleplugin-kvantum
     qt6Packages.qtstyleplugin-kvantum
     google-fonts
@@ -236,7 +235,7 @@ in
     tmux
     nextcloud-client
   ] ++ [
-    inputs.herdr.packages.${pkgs.system}.default
     inputs.millennium.packages."${pkgs.system}".millennium-steam
+    inputs.helium-nix.packages."${pkgs.system}".helium
   ]);
 }
