@@ -40,23 +40,7 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
-  # Nvidia
-  hardware.graphics.enable = true;
-  services.xserver.videoDrivers = [ "nvidia" ];
-  boot.kernelParams = [
-    "nvidia.NVreg_PreserveVideoMemoryAllocations=1"
-    "nvidia.NVreg_TemporaryFilePath=/var/tmp"
-  ];
-  hardware.nvidia = {
-    open = false;
-    modesetting.enable = true;
-    nvidiaSettings = true;
-    powerManagement.enable = true;
-    # 595.71.05 from nixpkgs does not build against Linux 7.3, see
-    # ./nvidia-595.112.07.nix.
-    package = config.boot.kernelPackages.callPackage ./nvidia-595.112.07.nix { };
-  };
-  hardware.nvidia-container-toolkit.enable = true;
+  # Nvidia (водитель и настройки — в ./nvidia/flake.nix, подключается из flake.nix)
 
   programs.hyprland = {
     enable = true;

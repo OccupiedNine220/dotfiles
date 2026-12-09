@@ -1,4 +1,8 @@
-{ pkgs, callPackage, pkgsi686Linux }:
+{
+  pkgs,
+  callPackage,
+  pkgsi686Linux,
+}:
 let
   nvidiaX11Dir = pkgs.path + "/pkgs/os-specific/linux/nvidia-x11";
 
