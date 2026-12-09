@@ -133,7 +133,7 @@
       shell   = ".";
       editor  = "nvim";
       confirm_os_window_close = 0;
-      allow_remote_control    = true;
+      allow_remote_control    = "socket-only";
       listen_on               = "unix:/tmp/kitty";
       update_check_interval   = 0;
       clipboard_control       = "write-clipboard write-primary read-clipboard-ask read-primary-ask";
