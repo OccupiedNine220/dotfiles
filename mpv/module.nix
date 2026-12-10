@@ -47,7 +47,9 @@ in
     Service = {
       Type = "oneshot";
       RemainAfterExit = true;
-      ExecStart = "${pkgs.coreutils}/bin/ln -sf ${config.sops.templates."jellyfin.conf".path} ${homeDir}/.config/mpv/script-opts/jellyfin.conf";
+      ExecStart = "${pkgs.coreutils}/bin/ln -sf ${
+        config.sops.templates."jellyfin.conf".path
+      } ${homeDir}/.config/mpv/script-opts/jellyfin.conf";
     };
 
     Install = {
@@ -75,10 +77,10 @@ in
       gpu-api = "vulkan";
       gpu-context = "waylandvk";
 
-      sub-color = "#ebdbb2";
-      sub-border-color = "#282828";
-      osd-color = "#fabd2f";
-      osd-back-color = "#282828";
+      sub-color = "#A9B1D6";
+      sub-border-color = "#1A1B26";
+      osd-color = "#A9B1D6";
+      osd-back-color = "#1A1B26";
 
       audio-display = "no";
 
@@ -123,7 +125,7 @@ in
       "v" = "script-binding uosc/video";
       "p" = "script-binding uosc/playlist";
       "c" = "script-binding uosc/chapters";
-      
+
       "S" = "screenshot";
 
       "SPACE" = "cycle pause";
@@ -140,11 +142,11 @@ in
 
     scriptOpts = {
       uosc = {
-        color_foreground = "ebdbb2ff";
-        color_background = "282828aa";
-        color_accent = "fabd2fff";
-        color_primary = "fe8019ff";
-        color_highlight = "8ec07cff";
+        color_foreground = "#A9B1D6";
+        color_background = "1A1B26";
+        color_accent = "7AA2F7";
+        color_primary = "565F89";
+        color_highlight = "292E42";
 
         autohide = "yes";
         autohide_delay = 3;
@@ -178,8 +180,7 @@ in
     };
   };
 
-  home.activation.createJellyfinCache =
-    config.lib.dag.entryAfter [ "writeBoundary" ] ''
-      mkdir -p ${homeDir}/.cache/mpv/jellyfin
-    '';
+  home.activation.createJellyfinCache = config.lib.dag.entryAfter [ "writeBoundary" ] ''
+    mkdir -p ${homeDir}/.cache/mpv/jellyfin
+  '';
 }
