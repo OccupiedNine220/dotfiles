@@ -1,37 +1,6 @@
- { config, pkgs, ... }:
-
+{ config, pkgs, ... }:
 
 {
-
-  sops.secrets.weather_api_key = { };
-
-  sops.templates."weather.sh" = {
-    mode = "0755";
-    content = ''
-      #!/bin/bash
-      CITY="Kaliningrad"
-      API_KEY=${config.sops.placeholder.weather_api_key}
-      WEATHER_DATA=$(curl -s "http://api.openweathermap.org/data/2.5/weather?q=$CITY&appid=$API_KEY&units=metric&lang=ru")
-      TEMP=$(echo "$WEATHER_DATA" | jq -r ".main.temp" | cut -d. -f1)
-      ICON_CODE=$(echo "$WEATHER_DATA" | jq -r ".weather[0].icon")
-      case $ICON_CODE in
-        01d) ICON="" ;;
-        01n) ICON="󰖔" ;;
-        02d) ICON="" ;;
-        02n) ICON="󰖐" ;;
-        03d | 03n) ICON="󰖐" ;;
-        04d | 04n) ICON="󰖐" ;;
-        09d | 09n) ICON="" ;;
-        10d) ICON="" ;;
-        10n) ICON="" ;;
-        11d | 11n) ICON="" ;;
-        13d | 13n) ICON=" " ;;
-        50d | 50n) ICON="" ;;
-        *) ICON="" ;;
-      esac
-      echo "$ICON $TEMP°"
-    '';
-  };
 
   programs.hyprlock = {
 
@@ -51,7 +20,6 @@
 
       };
 
-
       background = [
 
         {
@@ -63,7 +31,6 @@
         }
 
       ];
-
 
       label = [
 
@@ -107,30 +74,7 @@
 
         }
 
-        {
-
-          # Weather below date
-
-          monitor = "";
-
-          text = "cmd[update:300000] ${config.sops.templates."weather.sh".path}";
-
-          color = "rgba(7dcfffff)";
-
-          font_size = 20;
-
-          font_family = "Monocraft";
-
-          position = "30, 20";
-
-          halign = "left";
-
-          valign = "bottom";
-
-        }
-
       ];
-
 
       input-field = [
 
@@ -175,4 +119,4 @@
       ];
     };
   };
-} 
+}
