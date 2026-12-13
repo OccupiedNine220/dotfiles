@@ -101,6 +101,7 @@
       "docker"
       "libvirtd"
       "input"
+      "gamemode"
     ];
     shell = pkgs.zsh;
   };
@@ -118,6 +119,8 @@
       epson-escpr
     ];
   };
+
+  programs.gamemode.enable = true;
 
   programs.throne = {
     enable = true;
