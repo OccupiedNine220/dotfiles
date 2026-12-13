@@ -1,5 +1,5 @@
 {
-  description = "Home-manager configuration as a standalone flake";
+  description = "Home-manager";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 

@@ -8,6 +8,8 @@
     __GLX_VENDOR_LIBRARY_NAME = "nvidia";
     GBM_BACKEND = "nvidia-drm";
     NVD_BACKEND = "direct";
+    # Аппаратный курсор на NVIDIA 595 даёт чёрный кадр при клике,
+    # поэтому software-курсор (тормоза ввода лечил не он, а hide_cursor).
     WLR_NO_HARDWARE_CURSORS = "1";
   };
 
@@ -19,6 +21,9 @@
   };
 
   nixpkgs.config.cudaSupport = true;
+
+  # Sway/SwayFX на проприетарном NVIDIA требует этот флаг.
+  programs.sway.extraOptions = [ "--unsupported-gpu" ];
 
   boot.kernelParams = [
     "nvidia.NVreg_PreserveVideoMemoryAllocations=1"

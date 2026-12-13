@@ -1,5 +1,5 @@
 {
-  description = "Neovim configuration (nixvim + LazyVim) as a standalone flake";
+  description = "Neovim with nixvim&lazyvim";
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixvim = {

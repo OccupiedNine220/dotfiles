@@ -24,6 +24,7 @@
     gcc
     gnumake
     python3
+    kdePackages.kwallet
     nix-output-monitor
     uv
     pkg-config
@@ -43,7 +44,6 @@
     element-desktop
     pamixer
     playerctl
-    cliphist
     wl-clipboard
     brightnessctl
     jq

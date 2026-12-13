@@ -7,7 +7,13 @@
 
     config = {
       common = {
-        default = [ "gtk" ];
+        default = [ "gtk" "wlr" ];
+        # GTK-портал не реализует ScreenCast/Screenshot, поэтому
+        # скринкаст (Fluxer, Chromium, Electron) отдаём wlr-порталу.
+        # Без этого приложение получает пустой список экранов:
+        # "Screen sharing not supported".
+        "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
+        "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
       };
     };
   };

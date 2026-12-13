@@ -37,6 +37,12 @@
       "nix-command"
       "flakes"
     ];
+
+    # Бинарный кэш Noctalia (используется Cachix-веткой флейка).
+    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    ];
   };
 
   networking.hostName = "nixos";
@@ -44,14 +50,11 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
-  # Nvidia (водитель и настройки — в ./nvidia/flake.nix, подключается из flake.nix)
-  # Hyprland (NixOS-часть — в ./hyprland/flake.nix, подключается из flake.nix)
-
   services.greetd = {
     enable = true;
     settings = {
       default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd start-hyprland";
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd sway";
         user = "greeter";
       };
     };
@@ -134,6 +137,11 @@
   programs.nix-ld.enable = true;
 
   services.gvfs.enable = true;
+
+  xdg.portal.wlr.settings.screencast = {
+    chooser_type = "dmenu";
+    chooser_cmd = "${pkgs.lib.getExe config.home-manager.users.occupiednine220.programs.noctalia.package} dmenu -p 'Select a source to share:'";
+  };
 
   services.dbus.enable = true;
   services.netbird.enable = true;

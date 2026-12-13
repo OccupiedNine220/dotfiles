@@ -8,10 +8,7 @@
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
     millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
 
-    caelestia-shell = {
-      url = "github:caelestia-dots/shell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
     sops-nix.url = "github:Mic92/sops-nix";
     helium-nix = {
       url = "github:AlvaroParker/helium-nix";
@@ -26,8 +23,8 @@
       url = "path:./nvidia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    hyprland = {
-      url = "path:./hyprland";
+    swayfx = {
+      url = "path:./swayfx";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -53,19 +50,39 @@
     };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, nixpkgs-master, home-manager, spicetify-nix, sops-nix, nvidia, hyprland, docker, home, ... } @ inputs: {
-    nixosConfigurations.nixos =
-      nixpkgs.lib.nixosSystem {
+  outputs =
+    {
+      self,
+      nixpkgs,
+      nixpkgs-unstable,
+      nixpkgs-master,
+      home-manager,
+      spicetify-nix,
+      sops-nix,
+      nvidia,
+      swayfx,
+      docker,
+      home,
+      ...
+    }@inputs:
+    {
+      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = {
           inherit inputs;
-          unstable = import nixpkgs-unstable { system = "x86_64-linux"; config.allowUnfree = true; };
-          master = import nixpkgs-master { system = "x86_64-linux"; config.allowUnfree = true; };
+          unstable = import nixpkgs-unstable {
+            system = "x86_64-linux";
+            config.allowUnfree = true;
+          };
+          master = import nixpkgs-master {
+            system = "x86_64-linux";
+            config.allowUnfree = true;
+          };
         };
         modules = [
-          ./configuration.nix
+          ./hosts/nixos/configuration.nix
           nvidia.nixosModules.default
-          hyprland.nixosModules.default
+          swayfx.nixosModules.default
           docker.nixosModules.default
           home-manager.nixosModules.default
           {
@@ -89,5 +106,5 @@
           }
         ];
       };
-  };
+    };
 }
