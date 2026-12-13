@@ -24,7 +24,6 @@
     gcc
     gnumake
     python3
-    kdePackages.kwallet
     nix-output-monitor
     uv
     pkg-config
@@ -88,7 +87,6 @@
     black
     prettier
     rust-analyzer
-    gamemode
     spotube
     krita
     unrar
